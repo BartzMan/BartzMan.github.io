@@ -1,0 +1,5 @@
+(function(){var $=function(s,e){return Array.prototype.slice.call((e||document).querySelectorAll(s))};
+var L=$('.lane');L.forEach(function(b){b.addEventListener('click',function(){L.forEach(function(o){o.setAttribute('aria-expanded',o===b)})})});
+var A=window.LAPS,i=0;function show(){document.getElementById('lk').textContent='Lap '+(i+1)+' of 4';document.getElementById('lh').textContent=A[i][0];document.getElementById('lp').textContent=A[i][1];$('#track span').forEach(function(s,k){s.classList.toggle('on',k<=i)});document.getElementById('prev').disabled=i===0;var n=document.getElementById('next');n.textContent=i===3?'Start over':'Next lap'}
+document.getElementById('next').addEventListener('click',function(){i=i===3?0:i+1;show()});document.getElementById('prev').addEventListener('click',function(){if(i>0){i--;show()}});
+$('.chips button').forEach(function(b){b.addEventListener('click',function(){$('.chips button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});var f=b.dataset.f;document.querySelector('.mos').classList.toggle('filtered',f!=='all');$('.mos figure').forEach(function(g){g.hidden=!(f==='all'||g.dataset.g===f)})})});})();

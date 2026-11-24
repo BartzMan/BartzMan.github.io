@@ -1,0 +1,11 @@
+(function(){
+  var ui=document.querySelector('[data-seasons]'),sec=document.querySelector('#seasons');
+  if(ui){var t=[].slice.call(ui.querySelectorAll('[role=tab]')),p=[].slice.call(ui.querySelectorAll('[role=tabpanel]'));
+    function pick(i,f){t.forEach(function(x,j){x.setAttribute('aria-selected',j==i);x.tabIndex=j==i?0:-1});p.forEach(function(x,j){x.hidden=j!=i;x.classList.toggle('on',j==i)});sec.dataset.season=t[i].dataset.s;if(f)t[i].focus()}
+    t.forEach(function(x,i){x.addEventListener('click',function(){pick(i)});x.addEventListener('keydown',function(e){var n=t.length;if(e.key=='ArrowRight'||e.key=='ArrowDown'){e.preventDefault();pick((i+1)%n,1)}if(e.key=='ArrowLeft'||e.key=='ArrowUp'){e.preventDefault();pick((i+n-1)%n,1)}})})}
+  var R=[["AC repair","The system runs but the house will not cool. A technician looks at why, and fixes it."],["Heating repair","Cold air where warm should be. This covers heating that will not start, short-cycles or blows cold."],["AC installation and replacement","When a system is worn out, noisy and costly to keep fixing, replacing it can be the better path."],["Thermostats","If rooms never match the setting, the controls may be the issue. A new thermostat is a simple fix to check."],["Seasonal tune-ups","A check of the system before the hard months, so small issues are found early."]];
+  var pk=document.querySelector('[data-picker]');
+  if(pk){var res=pk.querySelector('.result');pk.querySelector('.opts').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;pk.querySelectorAll('.opts button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var r=R[b.dataset.r];res.querySelector('.r-title').textContent=r[0];res.querySelector('.r-body').textContent=r[1];res.classList.add('lit');res.dataset.s=(b.dataset.r==1)?'autumn':'summer'})}
+  var c=document.querySelector('[data-chips]');
+  if(c)c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;c.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('.gal-grid figure').forEach(function(f){f.hidden=!(b.dataset.f==='all'||f.dataset.k===b.dataset.f)})});
+})();

@@ -1,0 +1,5 @@
+(function(){var $=function(s,e){return Array.prototype.slice.call((e||document).querySelectorAll(s))};
+var tabs=$('.seasons [role=tab]');function pick(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);var p=document.getElementById(b.getAttribute('aria-controls'));p.hidden=!on;p.classList.toggle('on',on)})}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t)});t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){var x=tabs[(i+n+tabs.length)%tabs.length];x.focus();pick(x);e.preventDefault()}})});
+$('.ss button').forEach(function(b){b.addEventListener('click',function(){$('.ss button').forEach(function(o){o.setAttribute('aria-pressed',o===b);document.getElementById('s-'+o.dataset.s).hidden=o!==b})})});
+$('.chips button').forEach(function(b){b.addEventListener('click',function(){$('.chips button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});var f=b.dataset.f;document.querySelector('.mos').classList.toggle('filtered',f!=='all');$('.mos figure').forEach(function(g){g.hidden=!(f==='all'||g.dataset.g===f)})})});})();

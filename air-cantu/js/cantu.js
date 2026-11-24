@@ -1,0 +1,5 @@
+(function(){var D=window.CANTU,$=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
+var done={};function tip(i){$('#tip').innerHTML='<h3>'+D[i].t+'</h3><p>'+D[i].d+'</p><p><strong>Step '+(i+1)+' of 6.</strong></p>';}
+function upd(){var n=0;$$('#items button').forEach(function(b,i){var on=!!done[i];if(on)n++;b.setAttribute('aria-pressed',on)});$$('#meter span').forEach(function(s,i){s.classList.toggle('on',!!done[i])});$('#count').textContent=n+' of 6 checked';}
+$$('#items button').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i;done[i]=!done[i];tip(i);upd();})});tip(0);upd();
+$$('.chips button').forEach(function(b){b.addEventListener('click',function(){$$('.chips button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$$('.mosaic figure').forEach(function(f){f.classList.toggle('hide',b.dataset.f!=='all'&&f.dataset.cat!==b.dataset.f)});});});})();
